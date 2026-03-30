@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "jump-reset-indicator-updated",
+  "version": "${version}",
+  "name": "Jump Reset Indicator (Updated)",
+  "description": "Updated version of Jump Reset Indicator for Minecraft 1.21.11.",
+  "authors": [
+    "Sootysplash (original)",
+    "Callahandev (update)"
+  ],
+  "contact": {
+    
+  },
+  "license": "Apache-2.0",
+  "icon": "assets/jumpreset/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "me.callahandev.jumpresetindicator.client.JumpresetDataGenerator"
+    ],
+    "client": [
+      "me.callahandev.jumpresetindicator.client.JumpresetClient"
+    ],
+    "main": [
+      "me.callahandev.jumpreset.Jumpreset"
+    ],
+    "modmenu": [
+      "me.callahandev.jumpresetindicator.client.ModMenuJR"
+    ]
+  },
+  "mixins": [
+    "jumpreset.mixins.json",
+    {
+      "config": "jumpreset.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
